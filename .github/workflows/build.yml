@@ -11,6 +11,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+
       - name: Setup Android SDK
         run: |
           export ANDROID_HOME=$HOME/android-sdk
@@ -30,6 +31,7 @@ jobs:
 
           cat > settings.gradle << 'EOF'
           rootProject.name = "RemoteAgent"
+          include ':app'
           EOF
 
           cat > build.gradle << 'EOF'
@@ -286,6 +288,8 @@ jobs:
               }
           }
           EOF
+
+          ls -R
 
       - name: Build APK
         run: gradle :app:assembleDebug --no-daemon
